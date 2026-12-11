@@ -1,4 +1,4 @@
-# run_travel_scan.R
+# 02_run_travel_scan.R
 #
 # Question: How does the travel rate between two towns change how soon, and
 #           how often, an epidemic in town A reaches town B?

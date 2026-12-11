@@ -23,7 +23,8 @@ inside <- function(r, c, nr, nc) r >= 1 && r <= nr && c >= 1 && c <= nc
 # Method A: trim a real road map down to exactly n_pixels
 # -----------------------------------------------------------------------------
 # importance : matrix, 0 = no road, bigger = more important road
-# start      : c(row, col) of the city centre (must be on a road)
+# start      : c(row, col) of the city centre (must be on a road), or a
+#              matrix with one row per centre to grow from several cities
 # n_pixels   : how many road pixels to keep
 #
 # Best-first growth: always add the most important road pixel touching what
@@ -34,10 +35,11 @@ trim_road_map <- function(importance, start, n_pixels) {
   nr <- nrow(importance); nc <- ncol(importance)
   out  <- matrix(0L, nr, nc)
   seen <- matrix(FALSE, nr, nc)
+  start <- matrix(start, ncol = 2)
 
   # the frontier: candidate pixels waiting to be added
-  f_r <- start[1]; f_c <- start[2]; f_dist <- 0
-  seen[start[1], start[2]] <- TRUE
+  f_r <- start[, 1]; f_c <- start[, 2]; f_dist <- rep(0, nrow(start))
+  seen[start] <- TRUE
   placed <- 0
 
   while (length(f_r) > 0 && placed < n_pixels) {
